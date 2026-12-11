@@ -225,7 +225,7 @@ app.post("/addfood",middleware,AuthMiddleware,async(req,res)=>{
 
 
 //7.connecting to database
-mongoose.connect(process.env.MONGO_URL)
+mongoose.connect(process.env.MONGO_URI)
 .then(()=>{
     console.log("connected to database");
 })
