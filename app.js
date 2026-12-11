@@ -26,6 +26,9 @@ app.use("/api/users",userRoutes);
 app.use("/api/tracks",trackRoutes);
 app.use("/api/foods",foodRoutes);
 
+app.get('/', (req, res) => {
+    res.send('Nutrify Backend is running successfully!');
+});
 //export
 module.exports = app;
 
