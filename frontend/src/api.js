@@ -1,4 +1,4 @@
-export const API_BASE = "http://localhost:3000";
+export const API_BASE = (import.meta.env.VITE_API_BASE || "").replace(/\/$/, "");
 
 export function getToken() {
   return localStorage.getItem("token") || sessionStorage.getItem("token") || "";

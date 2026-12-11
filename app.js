@@ -1,35 +1,42 @@
-//1.
+const path = require('path');
 const express = require('express');
-//2.
 const helmet = require('helmet');
-//3.
-const cors = require('cors')
+const cors = require('cors');
 
-
-//4.
 const userRoutes = require('./Routes/userRoutes');
 const trackRoutes = require('./Routes/trackRoutes');
 const foodRoutes = require('./Routes/foodRoutes');
 
+const app = express();
 
-//2.creating server
-const app = express()
+// Apply security and middleware to every route
+app.use(express.json());
+app.use(
+    helmet({
+        contentSecurityPolicy: false,
+    })
+);
+app.use(cors());
 
+// API routes
+app.use("/api/users", userRoutes);
+app.use("/api/tracks", trackRoutes);
+app.use("/api/foods", foodRoutes);
 
-//3.applying security and middleware to every routes
-app.use(express.json())
-app.use(helmet())
-app.use(cors())
-
-//routes(updating endpoints)
-app.use("/api/users",userRoutes);
-app.use("/api/tracks",trackRoutes);
-app.use("/api/foods",foodRoutes);
-
-app.get('/', (req, res) => {
-    res.send('Nutrify Backend is running successfully!');
+app.get('/api/health', (req, res) => {
+    res.json({ status: 'ok', message: 'Nutrify Backend is running successfully!' });
 });
-//export
+
+app.use('/api', (req, res) => {
+    res.status(404).json({ message: 'API endpoint not found' });
+});
+
+// Serve built React frontend and SPA fallback for client-side routes (e.g. /my-track)
+const frontendDistPath = path.join(__dirname, 'frontend', 'dist');
+app.use(express.static(frontendDistPath));
+
+app.get('/{*splat}', (req, res) => {
+    res.sendFile(path.join(frontendDistPath, 'index.html'));
+});
+
 module.exports = app;
-
-
